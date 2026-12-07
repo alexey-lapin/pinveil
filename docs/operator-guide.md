@@ -22,7 +22,7 @@ writable `/data` for the SQLite store. Nothing else is in it: no shell, no packa
 ```sh
 docker run -d --name pinveil -p 127.0.0.1:8080:8080 \
   -e PINVEIL_PIN__PEPPER="<a stable secret>" \
-  ghcr.io/alexey-lapin/pinveil:0.1.0
+  ghcr.io/alexey-lapin/pinveil:0.2.0
 ```
 
 `-p 127.0.0.1:8080:8080` publishes the port on the host's loopback interface only. Plain
