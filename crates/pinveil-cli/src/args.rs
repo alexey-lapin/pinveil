@@ -21,12 +21,12 @@ about "Zero-knowledge one-time secret sharing from the terminal"
 unknown_flags "error"
 
 cmd "send" help="Encrypt text and files, upload them, and print a one-time link" {
-    long_help "Text comes from stdin when it is redirected. On a terminal, pinveil asks for it, or opens $EDITOR with --edit. With files and no redirected stdin, the message holds only the files. The PIN is generated and shown on the terminal; send it over a different channel than the link."
+    long_help "Requires a controlling terminal for the PIN, even if stdin or stdout is redirected. send fails in detached shells without one. The PIN is generated and shown on that terminal, never on stdout or stderr; send it over a different channel than the link. With terminal stdin, pinveil asks for the text, or opens $EDITOR with --edit; naming files sends only those files unless you use --edit. With non-terminal stdin, send reads UTF-8 text even when files are named. On Unix, use < /dev/null for files only in this case."
     flag "--ttl <duration>" help="How long the message lives, such as 15m, 2h, or 1d (default: the server's default)"
     flag "--server <url>" help="Server URL (overrides the profile)"
     flag "--profile <name>" help="Profile to use (default: the default profile, if any)"
     flag "--edit" help="Write the text in $VISUAL or $EDITOR"
-    flag "--choose-pin" help="Type the PIN at a hidden prompt instead of generating one"
+    flag "--choose-pin" help="Type a 6-digit PIN at a hidden prompt instead of generating one"
     flag "--insecure-http" help="Allow plain HTTP to a loopback IP address (127.0.0.0/8 or [::1]) for local testing"
     arg "[file]..." help="Files to attach" var=#true
 }

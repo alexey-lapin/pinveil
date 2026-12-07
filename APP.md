@@ -453,7 +453,7 @@ The server writes one line per request to stderr: method, path, status, and dura
 
 ### `pinveil send [FILE...]`
 
-- Text comes from stdin when stdin isn't a terminal, and must be UTF-8 (binary data goes in a file). When stdin is a terminal, the text comes from an interactive prompt (read until end of input) or `$VISUAL`/`$EDITOR` (`--edit`). With file arguments and a terminal stdin there is no prompt: the message holds only the files unless `--edit` adds text. Combining `--edit` with piped stdin is an error. At least one of text and files is required.
+- Text comes from stdin when stdin isn't a terminal, even when files are named, and must be UTF-8 (binary data goes in a file). On Unix, `< /dev/null` sends only the files in that case. When stdin is a terminal, the text comes from an interactive prompt (read until end of input) or `$VISUAL`/`$EDITOR` (`--edit`). With file arguments and a terminal stdin there is no prompt: the message holds only the files unless `--edit` adds text. Combining `--edit` with piped stdin is an error. At least one of text and files is required.
 - File paths are arguments. Each must be a regular file with a UTF-8 name. Its MIME type is guessed from the extension, or `application/octet-stream`.
 - Before reading any file, the CLI fetches the server's config and checks the file count, the manifest size, and the exact encrypted size from the files' metadata. A file whose size changes while it is read aborts the send.
 - The CLI generates the passphrase from its embedded wordlist, which it validates once and never fetches.

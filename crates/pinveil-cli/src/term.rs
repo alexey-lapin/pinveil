@@ -21,7 +21,7 @@ const TTY_OUT: &str = "CONOUT$";
 
 fn no_terminal(what: &str) -> CliError {
     CliError::usage(format!(
-        "pinveil needs a terminal {what}, and there is none. Run it from an interactive terminal"
+        "pinveil needs a terminal {what}, and there is none. Run it from a session with a controlling terminal"
     ))
 }
 
