@@ -43,7 +43,7 @@ Archives exist for `linux_amd64`, `linux_arm64` (static musl builds), `darwin_ar
 ```sh
 docker run -d --name pinveil -p 127.0.0.1:8080:8080 \
   -e PINVEIL_PIN__PEPPER="$(openssl rand -base64 32)" \
-  ghcr.io/alexey-lapin/pinveil:0.1.0
+  ghcr.io/alexey-lapin/pinveil:0.2.0
 ```
 
 Open <http://localhost:8080>. The port is published on localhost only: the server speaks
@@ -57,7 +57,7 @@ docker run -d --name pinveil -p 127.0.0.1:8080:8080 \
   -e PINVEIL_PIN__PEPPER="<a stable secret>" \
   -e PINVEIL_STORE__MODE=sqlite \
   -e PINVEIL_STORE__PATH=/data/pinveil.db \
-  ghcr.io/alexey-lapin/pinveil:0.1.0
+  ghcr.io/alexey-lapin/pinveil:0.2.0
 ```
 
 The [operator guide](docs/operator-guide.md) covers configuration, TLS, reverse proxies,
