@@ -77,10 +77,11 @@ pinveil get
 ```
 
 `send` prints the link on stdout and shows the PIN on the terminal only, never on stdout or
-stderr, so a link piped into another program never carries the PIN with it. `get` asks for the
-link and the PIN at hidden prompts, writes text to stdout, and saves files to the current
-directory or `--out DIR`. If a file already exists, it asks whether to overwrite, save
-elsewhere, or quit; `--force` overwrites without asking.
+stderr, so a link piped into another program never carries the PIN with it. It needs a
+controlling terminal even when stdin or stdout is redirected, so it fails in a detached shell
+without one. `get` asks for the link and the PIN at hidden prompts, writes text to stdout,
+and saves files to the current directory or `--out DIR`. If a file already exists, it asks
+whether to overwrite, save elsewhere, or quit; `--force` overwrites without asking.
 
 A link made in the browser opens with the CLI, and the other way round.
 
