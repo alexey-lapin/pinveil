@@ -17,7 +17,7 @@ path = "src/bin/tty-run.rs"
 
 [dependencies]
 expectrl = "0.9.0"
-rpassword = "7.5.4"
+rpassword = "8.0.0"
 
 [dev-dependencies]
 tempfile = "3.27.0"
